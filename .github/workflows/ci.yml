@@ -19,7 +19,7 @@ jobs:
           python-version: "3.12"
 
       - name: Instalar ruff
-        run: pip install ruff
+        run: pip install ruff==0.8.4
 
       - name: Verificar estilo del codigo
         run: ruff check app/
