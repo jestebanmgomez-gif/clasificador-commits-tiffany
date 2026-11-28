@@ -43,7 +43,7 @@ jobs:
           POSTGRES_PASSWORD: claveCI
         ports:
           - "5432:5432"
-        options: >--
+        options: >-
           --health-cmd pg_isready
           --health-interval 10s
           --health-retries 5
@@ -73,4 +73,4 @@ jobs:
               latencia_ms INTEGER NOT NULL
           );
           "
-      - run: pytest -V
+      - run: pytest -v
