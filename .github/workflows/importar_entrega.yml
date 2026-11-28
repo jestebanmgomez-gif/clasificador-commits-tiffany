@@ -20,6 +20,7 @@ jobs:
           mkdir -p /tmp/entrega
           unzip -q /tmp/entrega.zip -d /tmp/entrega
           cp -a /tmp/entrega/clasificador-commits-tiffany/. .
+          rm -f .github/workflows/ci.yml
           rm -f .github/workflows/importar_entrega.yml
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
