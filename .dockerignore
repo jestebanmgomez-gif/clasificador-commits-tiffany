@@ -1,0 +1,12 @@
+.venv/
+.git/
+.env
+__pycache__/
+*.pyc
+docs/
+backups/
+tests/
+*.md
+.github/
+diagnostico.sh
+setup.sh

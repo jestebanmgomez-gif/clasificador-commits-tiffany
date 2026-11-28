@@ -1,0 +1,44 @@
+{
+  "info": {
+    "name": "Clasificador de Commits - AA2",
+    "description": "Colección para verificar salud, clasificación con eco y Ollama, y persistencia en PostgreSQL.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8000" }
+  ],
+  "item": [
+    {
+      "name": "01 - Salud de la API y PostgreSQL",
+      "request": { "method": "GET", "url": "{{baseUrl}}/health" }
+    },
+    {
+      "name": "02 - Clasificar con motor eco",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"texto\": \"corrige el error de conexion a la base de datos\",\n  \"motor\": \"eco\"\n}"
+        },
+        "url": "{{baseUrl}}/clasificar"
+      }
+    },
+    {
+      "name": "03 - Clasificar con Ollama",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"texto\": \"agrega el endpoint de historial\",\n  \"motor\": \"ollama\"\n}"
+        },
+        "url": "{{baseUrl}}/clasificar"
+      }
+    },
+    {
+      "name": "04 - Consultar inferencias registradas",
+      "request": { "method": "GET", "url": "{{baseUrl}}/inferencias?limite=20" }
+    }
+  ]
+}
